@@ -32,7 +32,7 @@ export class CharacterService {
         }));
     }
 
-    async getCharacter(id: MongoId, userId: string): Promise<Character> {
+    async getCharacter(id: MongoId, userId: MongoId): Promise<Character> {
         const character = await this.characterModel.findOne({ _id: id, userId });
         if (!character) {
             throw new NotFoundException('Character not found, Verify the ID');

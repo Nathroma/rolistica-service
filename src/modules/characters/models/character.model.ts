@@ -96,6 +96,9 @@ export class CharacterInfos {
     collection: 'characters',
 })
 export class Character {
+    @Prop({ required: true, type: String })
+    _id!: string;
+
     @Prop({ required: false, type: String })
     userId!: string;
 
